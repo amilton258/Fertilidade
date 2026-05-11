@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casamento dos Sonhos Sem Gastar Uma Fortuna</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vermelho: #8B1A1A;
+    --vermelho2: #C0392B;
+    --dourado: #C9A84C;
+    --dourado2: #F0C96B;
+    --creme: #FDF6EC;
+    --escuro: #1A0A0A;
+    --cinza: #555;
+    --verde: #1a7a3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--creme);
+    color: var(--escuro);
+    overflow-x: hidden;
+  }
+
+  /* BARRA URGÊNCIA */
+  .barra-urgencia {
+    background: linear-gradient(90deg, #6b0f0f, #C0392B, #6b0f0f);
+    color: #fff;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    animation: pulsar 2s infinite;
+  }
+  @keyframes pulsar {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #1A0A0A 0%, #3d0d0d 50%, #1A0A0A 100%);
+    padding: 60px 20px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--dourado);
+    color: var(--escuro);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: #fff;
+    line-height: 1.2;
+    max-width: 800px;
+    margin: 0 auto 20px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+  .hero h1 span { color: var(--dourado2); }
+  .hero p {
+    color: #ccc;
+    font-size: clamp(15px, 2.5vw, 18px);
+    max-width: 620px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  /* MOCKUP EBOOK */
+  .ebook-mockup {
+    width: 200px;
+    height: 270px;
+    margin: 0 auto 40px;
+    position: relative;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+    animation: flutuar 4s ease-in-out infinite;
+  }
+  @keyframes flutuar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .ebook-capa {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #2d0a0a, #6b1818, #2d0a0a);
+    border-radius: 4px 10px 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    border-left: 6px solid #8B1A1A;
+    position: relative;
+    overflow: hidden;
+  }
+  .ebook-capa::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(201,168,76,0.15) 0%, transparent 60%);
+  }
+  .ebook-capa .anel { font-size: 36px; margin-bottom: 8px; }
+  .ebook-capa .titulo-capa {
+    font-family: 'Playfair Display', serif;
+    color: var(--dourado2);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .ebook-capa .linha-dourada {
+    width: 60px; height: 2px;
+    background: var(--dourado);
+    margin: 10px auto;
+  }
+  .ebook-capa .subtitulo-capa {
+    color: #ddd;
+    font-size: 9px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .ebook-sombra {
+    position: absolute;
+    right: -8px; top: 4px;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px 10px 10px 4px;
+    z-index: -1;
+  }
+
+  /* CONTADOR */
+  .contador-wrapper {
+    background: linear-gradient(135deg, #1a0000, #3d0000);
+    border: 2px solid var(--dourado);
+    border-radius: 16px;
+    padding: 30px 20px;
+    max-width: 500px;
+    margin: 0 auto 50px;
+    text-align: center;
+  }
+  .contador-titulo {
+    color: var(--dourado2);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .contador-numeros {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .contador-bloco {
+    background: var(--vermelho2);
+    border-radius: 10px;
+    padding: 12px 20px;
+    min-width: 80px;
+  }
+  .contador-bloco .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    display: block;
+  }
+  .contador-bloco .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .contador-sep {
+    color: var(--dourado);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    margin-top: -8px;
+  }
+  .contador-expirado {
+    display: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px;
+  }
+
+  /* SEÇÕES */
+  section { padding: 60px 20px; }
+  .container { max-width: 760px; margin: 0 auto; }
+  .titulo-secao {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--vermelho);
+  }
+  .linha-decorativa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .linha-decorativa::before, .linha-decorativa::after {
+    content: '';
+    height: 1px;
+    width: 80px;
+    background: var(--dourado);
+  }
+  .linha-decorativa span { color: var(--dourado); font-size: 18px; }
+
+  /* DOR */
+  .sec-dor { background: #fff; }
+  .dor-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff8f8;
+    border-left: 4px solid var(--vermelho2);
+    transition: transform 0.2s;
+  }
+  .dor-item:hover { transform: translateX(6px); }
+  .dor-item .icone { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .dor-item p { font-size: 15px; line-height: 1.6; color: var(--cinza); }
+  .dor-item p strong { color: var(--escuro); }
+
+  /* BENEFÍCIOS */
+  .sec-beneficios { background: var(--creme); }
+  .beneficio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8d9c0;
+  }
+  .beneficio-item:last-child { border-bottom: none; }
+  .beneficio-check {
+    background: var(--verde);
+    color: #fff;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0; margin-top: 2px;
+  }
+  .beneficio-item h4 { font-size: 15px; margin-bottom: 4px; color: var(--escuro); }
+  .beneficio-item p { font-size: 13px; color: var(--cinza); line-height: 1.5; }
+
+  /* DEPOIMENTOS */
+  .sec-depoimentos { background: #fff; }
+  .depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .depoimento {
+    background: var(--creme);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid #e8d9c0;
+    position: relative;
+  }
+  .depoimento::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--dourado);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px; left: 16px;
+    line-height: 1;
+  }
+  .avatar {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px; color: #fff;
+    margin-bottom: 12px;
+  }
+  .depoimento p { font-size: 14px; color: var(--cinza); line-height: 1.7; margin-bottom: 14px; font-style: italic; }
+  .depoimento .nome { font-weight: 700; font-size: 13px; color: var(--escuro); }
+  .depoimento .cidade { font-size: 12px; color: #aaa; }
+  .estrelas { color: var(--dourado); font-size: 14px; margin-bottom: 10px; }
+
+  /* PREÇO */
+  .sec-preco {
+    background: linear-gradient(160deg, #1A0A0A, #3d0d0d);
+    text-align: center;
+  }
+  .sec-preco .titulo-secao { color: var(--dourado2); }
+  .escassez-badge {
+    display: inline-block;
+    background: var(--vermelho2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    animation: pulsar 1.5s infinite;
+  }
+  .preco-box {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--dourado);
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 420px;
+    margin: 0 auto 30px;
+  }
+  .preco-antigo {
+    color: #888;
+    font-size: 20px;
+    text-decoration: line-through;
+    margin-bottom: 6px;
+  }
+  .preco-badge {
+    display: inline-block;
+    background: var(--verde);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .preco-atual {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: var(--dourado2);
+    line-height: 1;
+  }
+  .preco-atual span { font-size: 24px; vertical-align: super; }
+  .preco-moeda { color: #aaa; font-size: 14px; margin-bottom: 24px; }
+
+  .btn-comprar {
+    display: block;
+    background: linear-gradient(135deg, #1a7a3a, #22a04a);
+    color: #fff;
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: 900;
+    padding: 20px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 30px rgba(26,122,58,0.4);
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-comprar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(26,122,58,0.5);
+    background: linear-gradient(135deg, #22a04a, #2ecc71);
+  }
+  .btn-sub { color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 10px; }
+
+  /* GARANTIA */
+  .garantia-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 500px;
+    margin: 30px auto 0;
+    text-align: left;
+  }
+  .garantia-selo {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dourado), var(--dourado2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; flex-shrink: 0;
+  }
+  .garantia-box h4 { color: var(--dourado2); font-size: 15px; margin-bottom: 6px; }
+  .garantia-box p { color: #aaa; font-size: 13px; line-height: 1.6; }
+
+  /* FAQ */
+  .sec-faq { background: #fff; }
+  .faq-item {
+    border: 1px solid #e8d9c0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-pergunta {
+    padding: 18px 24px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaf4;
+    transition: background 0.2s;
+  }
+  .faq-pergunta:hover { background: #fff3e0; }
+  .faq-pergunta .seta { color: var(--vermelho); font-size: 20px; transition: transform 0.3s; }
+  .faq-resposta {
+    display: none;
+    padding: 0 24px 18px;
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.7;
+    background: #fff;
+  }
+  .faq-item.aberto .faq-resposta { display: block; }
+  .faq-item.aberto .seta { transform: rotate(45deg); }
+
+  /* RODAPÉ CTA */
+  .sec-cta-final {
+    background: linear-gradient(160deg, #0d0505, #2d0808);
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .sec-cta-final h2 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: clamp(22px, 4vw, 36px);
+    margin-bottom: 12px;
+  }
+  .sec-cta-final h2 span { color: var(--dourado2); }
+  .sec-cta-final p { color: #aaa; margin-bottom: 30px; font-size: 15px; }
+  .btn-wrapper { max-width: 420px; margin: 0 auto; }
+
+  footer {
+    background: #0a0404;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 12px;
+  }
+
+  /* ANIMAÇÕES ENTRADA */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visivel { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 480px) {
+    .contador-bloco { min-width: 65px; padding: 10px 14px; }
+    .contador-bloco .num { font-size: 34px; }
+    .preco-atual { font-size: 52px; }
+    .garantia-box { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA URGÊNCIA -->
+<div class="barra-urgencia">
+  ⚠️ ATENÇÃO: Esta oferta especial expira em breve! Aproveite agora antes que seja tarde!
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">💍 Guia Exclusivo para Noivos Moçambicanos</div>
+    <h1>Descubra Como Ter o <span>Casamento dos Seus Sonhos</span> Sem Endividar a Família</h1>
+    <p>O guia completo que já ajudou centenas de noivos moçambicanos a organizar uma festa linda, inesquecível e sem dívidas — com estratégias práticas e adaptadas à nossa realidade</p>
+
+    <div class="ebook-mockup">
+      <div class="ebook-capa">
+        <div class="anel">💍</div>
+        <div class="titulo-capa">CASAMENTO DOS SONHOS SEM GASTAR UMA FORTUNA</div>
+        <div class="linha-dourada"></div>
+        <div class="subtitulo-capa">O guia completo para noivos moçambicanos</div>
+      </div>
+      <div class="ebook-sombra"></div>
+    </div>
+
+    <!-- CONTADOR -->
+    <div class="contador-wrapper">
+      <div class="contador-titulo">⏰ Esta oferta expira em:</div>
+      <div class="contador-numeros" id="contador">
+        <div class="contador-bloco">
+          <span class="num" id="min">07</span>
+          <span class="label">Min</span>
+        </div>
+        <div class="contador-sep">:</div>
+        <div class="contador-bloco">
+          <span class="num" id="seg">00</span>
+          <span class="label">Seg</span>
+        </div>
+      </div>
+      <div class="contador-expirado" id="expirado">
+        ⛔ Oferta expirada! Consulte novas condições.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section class="sec-dor">
+  <div class="container">
+    <h2 class="titulo-secao">Você Reconhece Esta Situação?</h2>
+    <div class="linha-decorativa"><span>❧</span></div>
+    <div class="fade-in">
+      <div class="dor-item"><span class="icone">😰</span><p><strong>Sente pressão enorme da família</strong> para fazer uma festa grande com centenas de convidados — mesmo sem dinheiro para isso?</p></div>
+      <div class="dor-item"><span class="icone">💸</span><p><strong>Tem medo de endividar-se por anos</strong> só por causa de um único dia, e começar o casamento já com dívidas?</p></div>
+      <div class="dor-item"><span class="icone">😤</span><p><strong>Não sabe por onde começar</strong> o planeamento e sente que tudo é caro demais para o seu orçamento?</p></div>
+      <div class="dor-item"><span class="icone">😟</span><p><strong>Tem vergonha de fazer um casamento simples</strong> e preocupa-se com o que as pessoas vão pensar ou comentar?</p></div>
+      <div class="dor-item"><span class="icone">🤯</span><p><strong>Já pediu orçamentos e ficou assustado</strong> com os preços de fotógrafos, salões e decoradores?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="sec-beneficios">
+  <div class="container">
+    <h2 class="titulo-secao">O Que Vai Aprender Neste Guia</h2>
+    <div class="linha-decorativa"><span>❧</span></div>
+    <div class="fade-in">
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Como definir o orçamento real</h4><p>Saiba exactamente quanto gastar e como dividir o dinheiro para não faltar em nada importante.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>A lista de convidados estratégica</h4><p>Aprenda a reduzir convidados sem conflitos familiares e economize centenas de meticais.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Locais acessíveis e bonitos</h4><p>Descubra alternativas ao salão caro: quintal, associações, igrejas e espaços comunitários.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Decoração linda com capulanas e flores locais</h4><p>Técnicas de decoração DIY que ficam lindas nas fotos e custam quase nada.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Comida tradicional deliciosa e económica</h4><p>Matapa, frango, caril — como servir bem a todos sem desperdiçar nem gastar demais.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Vestido e fato acessíveis</h4><p>Aluguer, segunda mão, costureira local — todas as opções para estar impecável sem gastar uma fortuna.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Fotografia de qualidade sem pagar caro</h4><p>Como encontrar bons fotógrafos iniciantes e aproveitar os smartphones actuais.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Música e animação económica</h4><p>DJs amadores, playlists e sistemas de som alugados que animam a festa sem custar muito.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Convites digitais gratuitos</h4><p>Como criar convites lindos no Canva e enviar pelo WhatsApp sem gastar nada.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Os 10 erros que custam caro</h4><p>Aprenda com os erros dos outros e evite as armadilhas mais comuns nos casamentos moçambicanos.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>Plano de poupança mês a mês</h4><p>Do primeiro dia até ao grande dia — um roteiro completo de 12 meses para poupar e planear.</p></div></div>
+      <div class="beneficio-item"><div class="beneficio-check">✓</div><div><h4>BÓNUS: Lista de verificação completa</h4><p>Não esqueça nenhum detalhe com a checklist definitiva do casamento perfeito.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec-depoimentos">
+  <div class="container">
+    <h2 class="titulo-secao">O Que Dizem Os Nossos Leitores</h2>
+    <div class="linha-decorativa"><span>❧</span></div>
+    <div class="depoimentos-grid fade-in">
+      <div class="depoimento">
+        <div class="avatar" style="background: linear-gradient(135deg, #8B1A1A, #C0392B);">AM</div>
+        <div class="estrelas">★★★★★</div>
+        <p>Casámos com um orçamento pequeno e a festa ficou linda! As dicas sobre decoração com capulanas transformaram completamente o espaço. Toda a gente perguntou pelo decorador!</p>
+        <div class="nome">Ana & Manuel Cossa</div>
+        <div class="cidade">📍 Maputo</div>
+      </div>
+      <div class="depoimento">
+        <div class="avatar" style="background: linear-gradient(135deg, #1a5276, #2980b9);">FT</div>
+        <div class="estrelas">★★★★★</div>
+        <p>Estava prestes a pedir um empréstimo enorme. Depois de ler este guia, percebi que era possível fazer tudo dentro do que tínhamos. Poupámos mais de metade do que pensávamos gastar!</p>
+        <div class="nome">Fátima & Tomás Nhantumbo</div>
+        <div class="cidade">📍 Beira</div>
+      </div>
+      <div class="depoimento">
+        <div class="avatar" style="background: linear-gradient(135deg, #1a7a3a, #27ae60);">GL</div>
+        <div class="estrelas">★★★★★</div>
+        <p>O plano de poupança mês a mês foi o que mais nos ajudou. Começámo
